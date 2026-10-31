@@ -61,7 +61,14 @@ export default defineConfig(({ mode }) => {
     ...toolchain,
     ...common,
     ssr: {
-      external: ["@mdx-js/react", "satori", "@resvg/resvg-js"],
+      external: ["satori", "@resvg/resvg-js"],
+    },
+    test: {
+      server: {
+        deps: {
+          external: ["satori", "@resvg/resvg-js", "@shuding/opentype.js"],
+        },
+      },
     },
     plugins: lazyPlugins(() => [
       honox(),

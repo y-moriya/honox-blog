@@ -5,14 +5,9 @@ import { SITE_CONFIG } from "@/constants/config";
 export default createRoute(async (c) => {
   const posts = getAllPosts();
 
-  // 投稿日の降順でソート
-  posts.sort(
-    (a, b) => new Date(b.frontmatter.date).getTime() - new Date(a.frontmatter.date).getTime(),
-  );
-
   const itemsXml = posts
     .map((post) => {
-      const link = `${SITE_CONFIG.baseUrl}${post.id.replace(/\.mdx$/, "")}`;
+      const link = `${SITE_CONFIG.baseUrl}${post.path}`;
       return `<item>
   <title><![CDATA[${post.frontmatter.title}]]></title>
   <link>${link}</link>

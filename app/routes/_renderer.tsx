@@ -9,9 +9,7 @@ export default jsxRenderer(({ children, title, frontmatter }) => {
   const description = frontmatter?.description || SITE_CONFIG.description;
   const c = useRequestContext();
   const pagePath = c.req.path;
-  // pagePathの最後のpathを取得
   const pageName = pagePath.split("/").pop();
-  // pagePathにpostsが含まれる場合は記事ページのため、OGPを設定
   const isPostPage = pagePath.includes("posts");
   const image = isPostPage
     ? `${SITE_CONFIG.baseUrl}/og/${pageName}.png`
@@ -50,9 +48,9 @@ export default jsxRenderer(({ children, title, frontmatter }) => {
         <title>{pageTitle}</title>
       </head>
       <body>
-        <main class="max-w-4xl mx-auto">
+        <main class="max-w-4xl mx-auto flex flex-col min-h-screen">
           <Header />
-          {children}
+          <div class="flex-1">{children}</div>
           <Footer />
         </main>
       </body>

@@ -1,0 +1,47 @@
+import { describe, expect, it } from "vite-plus/test";
+import app from "@/server";
+
+describe("Routes rendering contract", () => {
+  it("renders the top page with post list and pagination", async () => {
+    const res = await app.request("/");
+    expect(res.status).toBe(200);
+    const html = await res.text();
+    expect(html).toContain("群青日和");
+    expect(html).toContain('aria-label="Pagination"');
+  });
+
+  it("renders a blog post page with title and content", async () => {
+    const res = await app.request("/posts/20261017-vibe-coding");
+    expect(res.status).toBe(200);
+    const html = await res.text();
+    expect(html).toContain("バイブコーディングで自分用アプリを量産する日々");
+    expect(html).toContain("Antigravity CLI");
+  });
+
+  it("renders categories page and single category page", async () => {
+    const listRes = await app.request("/categories");
+    expect(listRes.status).toBe(200);
+    const listHtml = await listRes.text();
+    expect(listHtml).toContain("カテゴリ一覧");
+
+    const catRes = await app.request(encodeURI("/categories/日記"));
+    expect(catRes.status).toBe(200);
+    const catHtml = await catRes.text();
+    expect(catHtml).toContain("#日記");
+  });
+
+  it("renders fixed pages", async () => {
+    const res = await app.request("/fixed/about");
+    expect(res.status).toBe(200);
+    const html = await res.text();
+    expect(html).toContain("自己紹介");
+  });
+
+  it("renders a post containing images with optimized attributes", async () => {
+    const res = await app.request("/posts/20250420-tigers-daimotsu");
+    expect(res.status).toBe(200);
+    const html = await res.text();
+    expect(html).toContain('loading="lazy"');
+    expect(html).toContain('decoding="async"');
+  });
+});

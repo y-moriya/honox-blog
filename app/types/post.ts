@@ -1,8 +1,16 @@
-import type { Meta } from "@/types/meta";
+export type PostFrontmatter = {
+  title: string;
+  date: string;
+  description: string;
+  categories?: string[];
+  draft?: boolean;
+};
 
 export type Post = {
   id: string;
-  frontmatter: Meta;
+  slug: string;
+  path: string;
+  frontmatter: PostFrontmatter;
 };
 
 export type PaginatedPosts = {

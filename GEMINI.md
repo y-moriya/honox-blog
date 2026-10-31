@@ -15,7 +15,7 @@
 
 ### コアフレームワーク & ランタイム
 - **Hono & HonoX**: 軽量かつ高速なWebフレームワーク。HonoXによるファイルベースルーティングを採用。
-- **React 19**: UIコンポーネントライブラリ。
+- **Hono JSX**: サーバーサイドおよびSSG用の軽量JSXレンダラー（React依存なし）。
 - **Vite & @hono/vite-ssg**: ビルドツールおよびSSG（静的サイト生成）プラグイン。
 
 ### マークダウン (MDX) 関連
@@ -23,9 +23,7 @@
 - **remark-frontmatter / remark-gfm / remark-mdx-frontmatter**: MDXのメタデータ（Frontmatter）や拡張Markdown記法のサポート。
 
 ### デザイン & スタイリング
-- **Tailwind CSS (v3)** / **daisyUI (v4)**: ユーティリティファーストCSSとコンポーネントライブラリ。
-- **Radix UI**: アクセシブルなコンポーネント（Navigation Menu等）の採用。
-- **Lucide React**: アイコンフォントライブラリ。
+- **Tailwind CSS (v3)** / **daisyUI (v4)**: ユーティリティファーストCSSとコンポーネントライブラリ。CSSベースのレスポンシブナビゲーションを採用（Zero JS）。
 
 ### OGP画像生成
 - **satori & @resvg/resvg-js**: JSX / HTMLからSVGを経由してPNG形式のOGP画像を動的に生成。
@@ -45,26 +43,26 @@ honox-blog/
 │   ├── client.ts          # クライアントサイドのエントリポイント
 │   ├── server.ts          # サーバーサイド（ビルド時等）のエントリポイント
 │   ├── global.css         # グローバルCSSスタイル（Tailwind/DaisyUIのインポート）
-│   ├── global.d.ts        # グローバル型定義（Frontmatter等）
-│   ├── components/        # 共通Reactコンポーネント
+│   ├── global.d.ts        # グローバル型定義（PostFrontmatter等）
+│   ├── components/        # 共通React/JSXコンポーネント
 │   │   ├── category.tsx   # カテゴリ表示用タグ
 │   │   ├── footer.tsx     # フッター
 │   │   ├── gravatar.tsx   # アバター画像表示用
-│   │   ├── header.tsx     # ヘッダー
+│   │   ├── header.tsx     # ヘッダー（レスポンシブナビゲーション）
 │   │   ├── hero.tsx       # ヒーローエリア
+│   │   ├── image.tsx      # 画像表示・最適化コンポーネント（遅延読み込み、キャプション対応）
 │   │   ├── pagination.tsx # ページネーションコントロール
 │   │   ├── post-card-list.tsx # 記事カードリスト
 │   │   └── post-card.tsx  # 個別の記事カード
 │   ├── constants/         # 定数定義
 │   │   └── config.ts      # サイト設定（タイトル、説明、ページネーション数など）
-│   ├── islands/           # ハイドレーションが必要なインタラクティブコンポーネント
-│   │   └── menu.tsx       # ナビゲーションメニュー
 │   ├── lib/               # ヘルパーライブラリ
-│   │   └── posts.ts       # MDX記事一覧の読み込み、ソート、フィルタリング、ページネーションロジック
+│   │   ├── posts.ts       # MDX記事一覧の読み込み、ソート、フィルタリング、ページネーションロジック
+│   │   └── utils.ts       # ユーティリティ関数（View Transitions等）
 │   ├── routes/            # ファイルベースのルーティング設計
 │   │   ├── _404.tsx       # 404 エラーハンドラ
 │   │   ├── _error.tsx     # エラーハンドラ
-│   │   ├── _middleware.ts # ミドルウェア
+│   │   ├── _middleware.ts # ミドルウェア（セキュリティヘッダー、MDXコンポーネントバインド）
 │   │   ├── _renderer.tsx  # メインレイアウトテンプレート（メタタグ、OGP、GAスクリプト）
 │   │   ├── index.tsx      # トップページ（ブログ記事一覧とページネーション）
 │   │   ├── rss.xml.ts     # RSSフィード生成
@@ -83,7 +81,12 @@ honox-blog/
 │   │       ├── _renderer.tsx # 記事ページ専用レイアウト
 │   │       └── *.mdx      # 記事データ本体 (日付-タイトル.mdx形式)
 │   └── types/             # 共通型定義
-│       └── post.ts        # 記事データやメタデータの型定義
+│       └── post.ts        # 記事データ・Frontmatterメタデータの統合型定義
+├── test/                  # ユニットテスト & 契約回帰テスト
+│   ├── image.test.ts      # 画像コンポーネントのテスト
+│   ├── posts.test.ts      # 記事データ取得・検索・ページネーションのテスト
+│   ├── routes.test.ts     # ルーティングおよびページ描画のテスト
+│   └── rss.test.ts        # RSSフィードXML生成のテスト
 ├── public/                # 静的アセット（画像、フォント、Favicon等）
 ├── dist/                  # ビルド成果物の出力先
 ├── package.json           # プロジェクト依存関係とスクリプト
@@ -119,6 +122,12 @@ mise exec -- pnpm run dev
 クライアントアセットとサーバーサイド（SSG）のビルドを実行します。
 ```bash
 mise exec -- pnpm run build
+```
+
+### テスト実行 & 静的検査
+```bash
+mise exec -- vp check
+mise exec -- vp test
 ```
 
 ### ローカルプレビュー

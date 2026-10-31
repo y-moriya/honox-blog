@@ -56,6 +56,18 @@
   @apply font-bold;
 }
 
+.markdown img {
+  @apply rounded-lg shadow-sm border border-gray-200 mx-auto my-4 max-w-full h-auto;
+}
+
+.markdown figure {
+  @apply my-6 text-center;
+}
+
+.markdown figcaption {
+  @apply mt-2 text-sm text-gray-500 font-normal;
+}
+
 .markdown h1 {
   @apply leading-tight text-3xl font-semibold mb-4 mt-6 pb-2;
 }

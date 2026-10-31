@@ -1,17 +1,10 @@
 import { getAllPosts, getPostById } from "@/lib/posts";
 import { createRoute } from "honox/factory";
-import satori from "satori";
-import { Resvg } from "@resvg/resvg-js";
 import type { Env } from "hono";
 import { ssgParams } from "hono/ssg";
 
 const param = ssgParams<Env>(() => {
-  const params: { slug: string }[] = [];
-  const allPosts = getAllPosts();
-  for (const post of allPosts) {
-    params.push({ slug: post.id.replace("/posts/", "").replace(".mdx", "") });
-  }
-  return params;
+  return getAllPosts().map((post) => ({ slug: post.slug }));
 });
 
 export default createRoute(param, async (c) => {
@@ -26,6 +19,11 @@ export default createRoute(param, async (c) => {
     c.status(404);
     return c.text("Not Found");
   }
+
+  const [{ default: satori }, { Resvg }] = await Promise.all([
+    import("satori"),
+    import("@resvg/resvg-js"),
+  ]);
 
   const titleLen = post.frontmatter.title.length;
   const splitedTitle = post.frontmatter.title.split(" ");

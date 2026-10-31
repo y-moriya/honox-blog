@@ -1,24 +1,21 @@
 import {} from "hono";
-import type { Frontmatter } from "./types/frontmatter";
+import type { PostFrontmatter } from "./types/post";
 
 type Head = {
   title?: string;
-  frontmatter?: Frontmatter;
+  frontmatter?: PostFrontmatter;
 };
 
 declare module "hono" {
   interface Env {
-    // biome-ignore lint/complexity/noBannedTypes: <explanation>
-    Variables: {};
-    // biome-ignore lint/complexity/noBannedTypes: <explanation>
-    Bindings: {};
+    Variables: Record<string, unknown>;
+    Bindings: Record<string, unknown>;
   }
   interface Props {
     title?: string;
-    frontmatter?: Frontmatter;
+    frontmatter?: PostFrontmatter;
   }
   interface ContextRenderer {
-    // biome-ignore lint/style/useShorthandFunctionType: <explanation>
     (content: string | Promise<string>, head?: Head): Response | Promise<Response>;
   }
 }

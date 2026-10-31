@@ -13,14 +13,14 @@ export function PostCardList({ posts }: PostCardListProps) {
   return (
     <section>
       <ul class="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-4">
-        {posts.map(({ id, frontmatter }) => (
-          <li key={id} class="m-2">
+        {posts.map((post) => (
+          <li key={post.slug} class="m-2">
             <PostCard
-              title={frontmatter.title}
-              date={frontmatter.date}
-              description={frontmatter.description}
-              url={`${id.replace(/\.mdx$/, "")}`}
-              categories={frontmatter.categories}
+              title={post.frontmatter.title}
+              date={post.frontmatter.date}
+              description={post.frontmatter.description}
+              url={post.path}
+              categories={post.frontmatter.categories}
             />
           </li>
         ))}
