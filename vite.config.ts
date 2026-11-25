@@ -1,8 +1,8 @@
 import path from "node:path";
 import ssg from "@hono/vite-ssg";
+import tailwindcss from "@tailwindcss/vite";
 import honox from "honox/vite";
 import { defineConfig, lazyPlugins } from "vite-plus";
-import client from "honox/vite/client";
 import remarkFrontmatter from "remark-frontmatter";
 import remarkMdxFrontmatter from "remark-mdx-frontmatter";
 import mdx from "@mdx-js/rollup";
@@ -41,9 +41,17 @@ export default defineConfig(({ mode }) => {
     return {
       ...toolchain,
       ...common,
-      plugins: lazyPlugins(() => [client({ jsxImportSource: "hono/jsx" })]),
+      oxc: {
+        jsx: {
+          runtime: "automatic",
+          importSource: "hono/jsx",
+        },
+      },
+      plugins: lazyPlugins(() => [tailwindcss()]),
       build: {
-        rollupOptions: {
+        assetsDir: "static",
+        manifest: true,
+        rolldownOptions: {
           input: ["./app/client.ts", "./app/global.css"],
           output: {
             entryFileNames: "static/client.js",
@@ -71,6 +79,7 @@ export default defineConfig(({ mode }) => {
       },
     },
     plugins: lazyPlugins(() => [
+      tailwindcss(),
       honox(),
       ssg({
         entry,
@@ -82,6 +91,11 @@ export default defineConfig(({ mode }) => {
     ]),
     build: {
       emptyOutDir: false,
+      rolldownOptions: {
+        checks: {
+          bundlerTimings: false,
+        },
+      },
     },
   };
 });

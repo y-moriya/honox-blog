@@ -8,6 +8,8 @@ describe("Routes rendering contract", () => {
     const html = await res.text();
     expect(html).toContain("群青日和");
     expect(html).toContain('aria-label="Pagination"');
+    expect(html).toContain('<a href="/" aria-current="page" class="font-bold menu-active">Top</a>');
+    expect(html).toContain('<a href="/fixed/about" class="font-bold">About</a>');
   });
 
   it("renders a blog post page with title and content", async () => {
@@ -35,6 +37,10 @@ describe("Routes rendering contract", () => {
     expect(res.status).toBe(200);
     const html = await res.text();
     expect(html).toContain("自己紹介");
+    expect(html).toContain(
+      '<a href="/fixed/about" aria-current="page" class="font-bold menu-active">About</a>',
+    );
+    expect(html).toContain('<a href="/" class="font-bold">Top</a>');
   });
 
   it("renders a post containing images with optimized attributes", async () => {

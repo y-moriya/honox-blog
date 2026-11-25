@@ -23,7 +23,7 @@
 - **remark-frontmatter / remark-gfm / remark-mdx-frontmatter**: MDXのメタデータ（Frontmatter）や拡張Markdown記法のサポート。
 
 ### デザイン & スタイリング
-- **Tailwind CSS (v3)** / **daisyUI (v4)**: ユーティリティファーストCSSとコンポーネントライブラリ。CSSベースのレスポンシブナビゲーションを採用（Zero JS）。
+- **Tailwind CSS (v4)** / **daisyUI (v5)**: ユーティリティファーストCSSとコンポーネントライブラリ。CSSベースのレスポンシブナビゲーションを採用（Zero JS）。
 
 ### OGP画像生成
 - **satori & @resvg/resvg-js**: JSX / HTMLからSVGを経由してPNG形式のOGP画像を動的に生成。
