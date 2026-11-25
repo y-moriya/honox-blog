@@ -13,8 +13,9 @@
    - `app/global.css` の `.markdown kbd` に指定されている `py-5` が意図した表示になっているか確認し、過大な場合は適切なパディングへ調整してください。
    - `app/components/header.tsx` でモバイル用メニューとデスクトップ用メニューに重複している `NAV_ITEMS.map` の描画ロジックを共通関数または変数へまとめてください。
 
-3. ブラウザ実機での UI とスタイル回帰確認
-   `mise exec -- vp dev` またはビルド済み成果物に対する `mise exec -- pnpm run preview` を起動し、ヘッドレスブラウザで以下を確認してください。
+3. 本番キャッシュ設定の見直しとブラウザ実機での UI 回帰確認
+   - `public/_headers` で `/static/*` に `immutable`（`max-age=31536000`）が設定されている一方、`vite.config.ts` が `static/client.js` と `static/assets/global.css` をハッシュなしファイル名で出力するため、デプロイ直後に `gunjobiyori.com` で旧キャッシュ（`cf-cache-status: HIT`）が返る事象を確認済みです。`public/_headers` のキャッシュ対象見直しまたはマニフェスト連動によるハッシュ付きファイル名出力を検討して修正してください。
+   - `mise exec -- vp dev` またはビルド済み成果物に対する `mise exec -- pnpm run preview` を起動し、ヘッドレスブラウザで以下を確認してください。
    - Tailwind CSS v4 と daisyUI v5 適用後のレイアウトおよび Nord テーマ配色に崩れがないこと。
    - モバイル幅で `<button tabIndex={0}>` によるドロップダウンメニューのフォーカスおよび開閉が意図通り動作すること。
    - `@view-transition` によるページ遷移および OGP 画像の表示に問題がないこと。
