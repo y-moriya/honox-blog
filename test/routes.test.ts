@@ -8,7 +8,12 @@ describe("Routes rendering contract", () => {
     const html = await res.text();
     expect(html).toContain("群青日和");
     expect(html).toContain('aria-label="Pagination"');
-    expect(html).toContain('<a href="/" aria-current="page" class="font-bold menu-active">Top</a>');
+    expect(html).not.toContain("text-muted-foreground");
+    expect(html).toContain('class="text-center text-sm text-gray-500"');
+    const activeTopLinks = html.match(
+      /<a href="\/" aria-current="page" class="font-bold menu-active">Top<\/a>/g,
+    );
+    expect(activeTopLinks).toHaveLength(2);
     expect(html).toContain('<a href="/fixed/about" class="font-bold">About</a>');
   });
 

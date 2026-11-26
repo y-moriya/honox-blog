@@ -18,6 +18,23 @@ const NAV_ITEMS: readonly NavItem[] = [
   { href: "/rss.xml", label: "RSS", isActive: (p) => p === "/rss.xml" },
 ] as const;
 
+function renderNavItems(currentPath: string) {
+  return NAV_ITEMS.map(({ href, label, isActive }) => {
+    const active = isActive(currentPath);
+    return (
+      <li key={href}>
+        <a
+          href={href}
+          aria-current={active ? "page" : undefined}
+          class={active ? "font-bold menu-active" : "font-bold"}
+        >
+          {label}
+        </a>
+      </li>
+    );
+  });
+}
+
 export function Header() {
   const c = useRequestContext();
   const currentPath = c.req.path;
@@ -43,6 +60,7 @@ export function Header() {
               fill="none"
               viewBox="0 0 24 24"
               stroke="currentColor"
+              aria-hidden="true"
             >
               <path
                 strokeLinecap="round"
@@ -56,38 +74,10 @@ export function Header() {
             tabIndex={0}
             class="menu menu-sm dropdown-content mt-3 z-[50] p-2 shadow-sm bg-base-100 rounded-box w-52 border border-gray-200"
           >
-            {NAV_ITEMS.map(({ href, label, isActive }) => {
-              const active = isActive(currentPath);
-              return (
-                <li key={href}>
-                  <a
-                    href={href}
-                    aria-current={active ? "page" : undefined}
-                    class={active ? "font-bold menu-active" : "font-bold"}
-                  >
-                    {label}
-                  </a>
-                </li>
-              );
-            })}
+            {renderNavItems(currentPath)}
           </ul>
         </div>
-        <ul class="menu menu-horizontal px-1 hidden lg:flex">
-          {NAV_ITEMS.map(({ href, label, isActive }) => {
-            const active = isActive(currentPath);
-            return (
-              <li key={href}>
-                <a
-                  href={href}
-                  aria-current={active ? "page" : undefined}
-                  class={active ? "font-bold menu-active" : "font-bold"}
-                >
-                  {label}
-                </a>
-              </li>
-            );
-          })}
-        </ul>
+        <ul class="menu menu-horizontal px-1 hidden lg:flex">{renderNavItems(currentPath)}</ul>
       </div>
     </header>
   );

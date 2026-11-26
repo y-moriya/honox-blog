@@ -7,7 +7,7 @@ export function Category({ viewTransitionStyleCategory, categories }: CategoryPr
   return (
     <p>
       {categories?.map((category) => (
-        <span key={category} class="text-sm text-muted-foreground">
+        <span key={category} class="text-sm text-gray-500">
           <a
             href={`/categories/${category}`}
             style={

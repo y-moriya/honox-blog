@@ -119,7 +119,7 @@
 }
 
 .markdown kbd {
-  @apply text-xs inline-block rounded-sm border border-gray-200 px-1 py-5 align-middle font-normal
+  @apply text-xs inline-block rounded-sm border border-gray-200 px-1 py-0.5 align-middle font-normal
     font-mono shadow-sm;
 }
 
