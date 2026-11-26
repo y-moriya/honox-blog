@@ -6,9 +6,9 @@ import { jsxRenderer, useRequestContext } from "hono/jsx-renderer";
 import { getViewTransitionStyles } from "@/lib/utils";
 
 export default jsxRenderer(({ children, Layout, title, description, noindex, frontmatter }) => {
-  if (noindex) {
+  if (!frontmatter) {
     return (
-      <Layout title={title} description={description} noindex={noindex} frontmatter={frontmatter}>
+      <Layout title={title} description={description} noindex={noindex}>
         {children}
       </Layout>
     );

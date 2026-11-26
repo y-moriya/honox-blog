@@ -16,7 +16,7 @@ export default jsxRenderer(({ children, title, description, noindex, frontmatter
   const c = useRequestContext();
   const pagePath = c.req.path;
   const pageName = pagePath.split("/").pop();
-  const isPostPage = !noindex && pagePath.includes("posts");
+  const isPostPage = Boolean(frontmatter) && pagePath.startsWith("/posts/");
   const image = isPostPage
     ? `${SITE_CONFIG.baseUrl}/og/${pageName}.png`
     : `${SITE_CONFIG.baseUrl}${SITE_CONFIG.defaultOgImage}`;

@@ -3,9 +3,9 @@ import { format } from "date-fns";
 import { jsxRenderer } from "hono/jsx-renderer";
 
 export default jsxRenderer(({ children, Layout, title, description, noindex, frontmatter }) => {
-  if (noindex) {
+  if (!frontmatter) {
     return (
-      <Layout title={title} description={description} noindex={noindex} frontmatter={frontmatter}>
+      <Layout title={title} description={description} noindex={noindex}>
         {children}
       </Layout>
     );
