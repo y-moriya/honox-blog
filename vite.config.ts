@@ -7,6 +7,7 @@ import remarkFrontmatter from "remark-frontmatter";
 import remarkMdxFrontmatter from "remark-mdx-frontmatter";
 import mdx from "@mdx-js/rollup";
 import remarkGfm from "remark-gfm";
+import { CLIENT_ENTRY_PATHS } from "./app/lib/client-manifest";
 
 export default defineConfig(({ mode }) => {
   const common = {
@@ -44,20 +45,14 @@ export default defineConfig(({ mode }) => {
       oxc: {
         jsx: {
           runtime: "automatic",
-          importSource: "hono/jsx",
+          importSource: "hono/jsx/dom",
         },
       },
       plugins: lazyPlugins(() => [tailwindcss()]),
       build: {
-        assetsDir: "static",
         manifest: true,
         rolldownOptions: {
-          input: ["./app/client.ts", "./app/global.css"],
-          output: {
-            entryFileNames: "static/client.js",
-            chunkFileNames: "static/assets/[name]-[hash].js",
-            assetFileNames: "static/assets/[name].[ext]",
-          },
+          input: [`./${CLIENT_ENTRY_PATHS.script}`, `./${CLIENT_ENTRY_PATHS.style}`],
         },
       },
     };
@@ -91,6 +86,7 @@ export default defineConfig(({ mode }) => {
     ]),
     build: {
       emptyOutDir: false,
+      copyPublicDir: false,
       rolldownOptions: {
         checks: {
           bundlerTimings: false,

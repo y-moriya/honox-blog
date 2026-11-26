@@ -55,4 +55,22 @@ describe("Routes rendering contract", () => {
     expect(html).toContain('loading="lazy"');
     expect(html).toContain('decoding="async"');
   });
+
+  it("renders the static 404 route and runtime not-found handler consistently", async () => {
+    const staticRes = await app.request("/404");
+    expect(staticRes.status).toBe(200);
+    const staticHtml = await staticRes.text();
+    expect(staticHtml).toContain("ページが見つかりません");
+    expect(staticHtml).toContain('<meta name="robots" content="noindex, nofollow"/>');
+    expect(staticHtml).toContain('aria-label="Navigation menu"');
+    expect(staticHtml).toContain('href="/app/global.css"');
+    expect(staticHtml).not.toContain("text-muted-foreground");
+
+    const runtimeRes = await app.request("/posts/nonexistent-post-slug");
+    expect(runtimeRes.status).toBe(404);
+    const runtimeHtml = await runtimeRes.text();
+    expect(runtimeHtml).toContain("ページが見つかりません");
+    expect(runtimeHtml).toContain('<meta name="robots" content="noindex, nofollow"/>');
+    expect(runtimeHtml).not.toContain("/og/nonexistent-post-slug.png");
+  });
 });

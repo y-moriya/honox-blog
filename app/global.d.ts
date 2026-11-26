@@ -1,8 +1,10 @@
 import {} from "hono";
 import type { PostFrontmatter } from "./types/post";
 
-type Head = {
+export type PageHead = {
   title?: string;
+  description?: string;
+  noindex?: boolean;
   frontmatter?: PostFrontmatter;
 };
 
@@ -11,11 +13,8 @@ declare module "hono" {
     Variables: Record<string, unknown>;
     Bindings: Record<string, unknown>;
   }
-  interface Props {
-    title?: string;
-    frontmatter?: PostFrontmatter;
-  }
+  interface Props extends PageHead {}
   interface ContextRenderer {
-    (content: string | Promise<string>, head?: Head): Response | Promise<Response>;
+    (content: string | Promise<string>, head?: PageHead): Response | Promise<Response>;
   }
 }

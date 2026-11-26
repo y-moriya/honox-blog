@@ -3,7 +3,7 @@
 # https://developers.cloudflare.com/pages/configuration/headers/
 # =============================================================
 
-# 全ページ共通のセキュリティヘッダー
+# 全ページ共通のセキュリティヘッダーと即時再検証
 /*
   X-Content-Type-Options: nosniff
   X-Frame-Options: DENY
@@ -13,10 +13,17 @@
   Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; img-src 'self' data: https://0.gravatar.com; font-src 'self' https://fonts.gstatic.com; frame-src https://gravatar.com; connect-src 'self' https://www.google-analytics.com;
   Cache-Control: public, max-age=0, must-revalidate
 
-# 静的アセット（JS/CSS/フォント/画像）: 長期キャッシュ
-/static/*
+# ハッシュ付きビルド生成アセット（JS/CSS）: 1年 immutable キャッシュ
+/assets/*
+  ! Cache-Control
   Cache-Control: public, max-age=31536000, immutable
 
-# OGP画像: 1日キャッシュ
+# 非ハッシュ静的アセット（hero.jpg, 記事画像など）: 1日キャッシュ + SWR
+/static/*
+  ! Cache-Control
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+
+# OGP画像: 1日キャッシュ + SWR
 /og/*
+  ! Cache-Control
   Cache-Control: public, max-age=86400, stale-while-revalidate=604800

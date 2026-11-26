@@ -5,7 +5,14 @@ import { format } from "date-fns";
 import { jsxRenderer, useRequestContext } from "hono/jsx-renderer";
 import { getViewTransitionStyles } from "@/lib/utils";
 
-export default jsxRenderer(({ children, Layout, frontmatter }) => {
+export default jsxRenderer(({ children, Layout, title, description, noindex, frontmatter }) => {
+  if (noindex) {
+    return (
+      <Layout title={title} description={description} noindex={noindex} frontmatter={frontmatter}>
+        {children}
+      </Layout>
+    );
+  }
   const formattedDate = frontmatter?.date
     ? format(new Date(frontmatter.date), SITE_CONFIG.dateFormat)
     : "";
