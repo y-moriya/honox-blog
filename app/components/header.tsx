@@ -15,6 +15,7 @@ const NAV_ITEMS: readonly NavItem[] = [
     label: "Werewolf Archives",
     isActive: (p) => p.startsWith("/fixed/werewolf-archives"),
   },
+  { href: "/fixed/contact", label: "Contact", isActive: (p) => p.startsWith("/fixed/contact") },
   { href: "/rss.xml", label: "RSS", isActive: (p) => p === "/rss.xml" },
 ] as const;
 

@@ -15,6 +15,7 @@ describe("Routes rendering contract", () => {
     );
     expect(activeTopLinks).toHaveLength(2);
     expect(html).toContain('<a href="/fixed/about" class="font-bold">About</a>');
+    expect(html).toContain('<a href="/fixed/contact" class="font-bold">Contact</a>');
   });
 
   it("renders a blog post page with title and content", async () => {
@@ -46,6 +47,23 @@ describe("Routes rendering contract", () => {
       '<a href="/fixed/about" aria-current="page" class="font-bold menu-active">About</a>',
     );
     expect(html).toContain('<a href="/" class="font-bold">Top</a>');
+  });
+
+  it("renders the contact fixed page with active navigation", async () => {
+    const res = await app.request("/fixed/contact");
+    expect(res.status).toBe(200);
+    const html = await res.text();
+    expect(html).toContain("<title>Contact - 群青日和</title>");
+    expect(html).toContain('<h1 class="text-3xl font-bold text-center sm:text-left">Contact</h1>');
+    expect(html).toContain(
+      'href="https://userinput.app/s/did:plc:ahc72cqtqhigrlzkgjsbdv3a/3n3gxmvx6vc2z?lang=ja"',
+    );
+    const activeContactLinks = html.match(
+      /<a href="\/fixed\/contact" aria-current="page" class="font-bold menu-active">Contact<\/a>/g,
+    );
+    expect(activeContactLinks).toHaveLength(2);
+    expect(html).toContain('<a href="/" class="font-bold">Top</a>');
+    expect(html).toContain('<a href="/fixed/about" class="font-bold">About</a>');
   });
 
   it("renders a post containing images with optimized attributes", async () => {
