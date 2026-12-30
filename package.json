@@ -4,8 +4,8 @@
   "scripts": {
     "dev": "vp dev",
     "build": "vp build --mode client && vp build",
-    "preview": "wrangler pages dev",
-    "deploy": "pnpm build && wrangler pages deploy"
+    "preview": "vp preview",
+    "deploy": "pnpm build && cf deploy ./dist"
   },
   "private": true,
   "dependencies": {
@@ -14,23 +14,23 @@
     "@resvg/resvg-js": "^2.6.2",
     "clsx": "^2.1.1",
     "date-fns": "^4.4.0",
-    "hono": "^5.0.1",
-    "honox": "^0.1.63",
+    "hono": "^5.0.6",
+    "honox": "^0.1.64",
     "remark-frontmatter": "^5.0.0",
     "remark-gfm": "^4.0.1",
     "remark-mdx-frontmatter": "^6.0.0",
-    "satori": "^0.64.3",
+    "satori": "^0.67.1",
     "tailwind-merge": "^3.7.3"
   },
   "devDependencies": {
-    "@cloudflare/workers-types": "^5.20261210.1",
+    "@cloudflare/workers-types": "^5.20261225.1",
     "@tailwindcss/vite": "^4.3.5",
     "@types/node": "^26.6.12",
+    "cf": "^1.4.0",
     "daisyui": "^5.8.3",
     "tailwindcss": "^4.3.5",
-    "typescript": "^7.0.2",
+    "typescript": "^7.1.2",
     "vite": "catalog:",
-    "vite-plus": "catalog:",
-    "wrangler": "^4.173.1"
+    "vite-plus": "catalog:"
   }
 }

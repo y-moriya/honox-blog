@@ -1,6 +1,6 @@
 # Honox Blog リポジトリ構成説明書 (GEMINI.md)
 
-本リポジトリは、**HonoX**（Hono + Vite）と **Cloudflare Pages / Wrangler** を用いて構築された、静的サイト生成（SSG）ベースのブログプロジェクトです。
+本リポジトリは、**HonoX**（Hono + Vite）と **Cloudflare Workers（Static Assets）/ cf CLI** を用いて構築された、静的サイト生成（SSG）ベースのブログプロジェクトです。
 
 ---
 
@@ -29,7 +29,7 @@
 - **satori & @resvg/resvg-js**: JSX / HTMLからSVGを経由してPNG形式のOGP画像を動的に生成。
 
 ### ホスティング & デプロイ
-- **Cloudflare Wrangler**: Cloudflare Pagesへのプレビューとデプロイ用。
+- **Cloudflare CLI (`cf`)**: Cloudflare Workers（Static Assets）へのデプロイ用。
 
 ---
 
@@ -38,7 +38,6 @@
 ```text
 honox-blog/
 ├── .vscode/               # VS Code設定ファイル
-├── .wrangler/             # Wranglerのキャッシュ・一時ファイル
 ├── app/                   # アプリケーションのメインソースコード
 │   ├── client.ts          # クライアントサイドのエントリポイント
 │   ├── server.ts          # サーバーサイド（ビルド時等）のエントリポイント
@@ -90,7 +89,7 @@ honox-blog/
 ├── public/                # 静的アセット（画像、フォント、Favicon等）
 ├── dist/                  # ビルド成果物の出力先
 ├── package.json           # プロジェクト依存関係とスクリプト
-├── wrangler.toml          # Cloudflare Pages設定ファイル
+├── cloudflare.config.ts   # Cloudflare Workers設定ファイル
 └── vite.config.ts         # Viteの設定ファイル（HonoX、SSG、MDXプラグイン設定）
 ```
 
@@ -131,13 +130,13 @@ mise exec -- vp test
 ```
 
 ### ローカルプレビュー
-Wrangler Pages を使用して、本番ビルドに近い環境でプレビューを実行します。
+ビルド済みの `dist/` を `vp preview` で配信します。`_headers`、`_redirects`、404ページの挙動は再現しません。
 ```bash
 mise exec -- pnpm run preview
 ```
 
 ### デプロイ
-ビルドを走らせた後、Wrangler を使用して Cloudflare Pages にデプロイします。
+ビルドを走らせた後、`cf deploy ./dist` で Cloudflare Workers にデプロイします。初回は `pnpm exec cf auth login` でログインします。
 ```bash
 mise exec -- pnpm run deploy
 ```

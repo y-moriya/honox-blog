@@ -1,8 +1,8 @@
 # =============================================================
-# Cloudflare Pages _redirects
-# https://developers.cloudflare.com/pages/configuration/redirects/
+# Cloudflare Workers Static Assets _redirects
+# https://developers.cloudflare.com/workers/static-assets/redirects/
 # =============================================================
-# 注意: Cloudflare Pages の _redirects はステータスコード 301, 302, 303,
+# 注意: _redirects はステータスコード 301, 302, 303,
 # 307, 308 のみサポート。404 リライトは非サポート。
 # 存在しないパスへの 404 レスポンスは dist/404.html の自動配信に委ねる。
 # =============================================================

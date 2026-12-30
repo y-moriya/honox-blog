@@ -22,7 +22,7 @@ export default defineConfig(({ mode }) => {
     fmt: {
       ignorePatterns: [
         "dist/**",
-        ".wrangler/**",
+        ".cloudflare/**",
         "app/global.css",
         "app/routes/posts/**",
         "public/**",
@@ -31,7 +31,7 @@ export default defineConfig(({ mode }) => {
       ],
     },
     lint: {
-      ignorePatterns: ["dist/**", ".wrangler/**"],
+      ignorePatterns: ["dist/**", ".cloudflare/**"],
       jsPlugins: [{ name: "vite-plus", specifier: "vite-plus/oxlint-plugin" }],
       rules: { "vite-plus/prefer-vite-plus-imports": "error" as const },
       options: { typeAware: true, typeCheck: true },
