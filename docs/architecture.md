@@ -1,4 +1,4 @@
-# Honox Blog リポジトリ構成説明書 (GEMINI.md)
+# honox-blog の構成
 
 本リポジトリは、**HonoX**（Hono + Vite）と **Cloudflare Workers（Static Assets）/ cf CLI** を用いて構築された、静的サイト生成（SSG）ベースのブログプロジェクトです。
 
@@ -91,54 +91,6 @@ honox-blog/
 ├── package.json           # プロジェクト依存関係とスクリプト
 ├── cloudflare.config.ts   # Cloudflare Workers設定ファイル
 └── vite.config.ts         # Viteの設定ファイル（HonoX、SSG、MDXプラグイン設定）
-```
-
----
-
-## 💻 動作コマンド
-
-パッケージ管理とランタイムツールの実行には、[mise](https://mise.jdx.dev/) と `pnpm` を使用します。
-
-### ツールのセットアップ
-リポジトリで定義されたツール（pnpm等）をインストールします。
-```bash
-mise install
-```
-
-### パッケージのインストール
-```bash
-mise exec -- pnpm i --frozen-lockfile
-```
-または、`mise` が有効なシェル環境であれば `pnpm i --frozen-lockfile` でも実行可能です。
-
-### ローカル開発サーバーの起動
-Vite 開発サーバーを起動し、ホットリロード有効で動作します。
-```bash
-mise exec -- pnpm run dev
-```
-
-### 静的サイト生成 (SSG) ビルド
-クライアントアセットとサーバーサイド（SSG）のビルドを実行します。
-```bash
-mise exec -- pnpm run build
-```
-
-### テスト実行 & 静的検査
-```bash
-mise exec -- vp check
-mise exec -- vp test
-```
-
-### ローカルプレビュー
-ビルド済みの `dist/` を `vp preview` で配信します。`_headers`、`_redirects`、404ページの挙動は再現しません。
-```bash
-mise exec -- pnpm run preview
-```
-
-### デプロイ
-ビルドを走らせた後、`cf deploy ./dist` で Cloudflare Workers にデプロイします。初回は `pnpm exec cf auth login` でログインします。
-```bash
-mise exec -- pnpm run deploy
 ```
 
 ---

@@ -1,3 +1,55 @@
+# honox-blog
+
+ブログ「群青日和」（https://gunjobiyori.com）。HonoXで静的サイトを生成し、Cloudflare Workers（Static Assets）で配信する。
+
+構成、ルーティング、移行用スクリプトの説明は [docs/architecture.md](docs/architecture.md) にある。構造を変えるときに読み、変えたら更新する。
+
+## コマンド
+
+パッケージ管理とランタイムツールの実行には、[mise](https://mise.jdx.dev/) と `pnpm` を使用します。
+
+### ツールのセットアップ
+リポジトリで定義されたツール（pnpm等）をインストールします。
+```bash
+mise install
+```
+
+### パッケージのインストール
+```bash
+mise exec -- pnpm i --frozen-lockfile
+```
+または、`mise` が有効なシェル環境であれば `pnpm i --frozen-lockfile` でも実行可能です。
+
+### ローカル開発サーバーの起動
+Vite 開発サーバーを起動し、ホットリロード有効で動作します。
+```bash
+mise exec -- pnpm run dev
+```
+
+### 静的サイト生成 (SSG) ビルド
+クライアントアセットとサーバーサイド（SSG）のビルドを実行します。
+```bash
+mise exec -- pnpm run build
+```
+
+### テスト実行 & 静的検査
+```bash
+mise exec -- vp check
+mise exec -- vp test
+```
+
+### ローカルプレビュー
+ビルド済みの `dist/` を `vp preview` で配信します。`_headers`、`_redirects`、404ページの挙動は再現しません。
+```bash
+mise exec -- pnpm run preview
+```
+
+### デプロイ
+ビルドを走らせた後、`cf deploy ./dist` で Cloudflare Workers にデプロイします。初回は `pnpm exec cf auth login` でログインします。
+```bash
+mise exec -- pnpm run deploy
+```
+
 <!--VITE PLUS START-->
 
 # Using Vite+, the Unified Toolchain for the Web
